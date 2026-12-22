@@ -68,5 +68,5 @@
 - GitHub Release：`v0.2.46`，Release ID `492477967`，标题「星辰指纹浏览器 v0.2.46（本地授权版）」，状态已发布并标记 Latest。
 - Release Asset：`xingchen-fpbrowser-Setup-0.2.46-x64.exe`，Asset ID `920460357`，`size=232351766`，`state=uploaded`，`digest=sha256:59a8cf4c59cc8cffc0828edc9d977a0cccabe5801b3bb27d25c9d7f2e40d90c6`。
 - Release 资产下载探针：经 `github.com` 302 到 `release-assets.githubusercontent.com` 后返回 HTTP 206，读取前 16 字节为 `4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00`（PE/MZ 头）。
-- 远端 `latest.json`：通过 GitHub Contents API 提交并回读确认 `version=0.2.46`、5 条说明、资产大小与 SHA-256 与本地一致。
+- 远端 `latest.json`：通过 GitHub Contents API 提交并回读确认 `version=0.2.46`、6 条说明、资产大小与 SHA-256 与本地一致。
 - 源码同步：私有仓库 `xingchen-fpbrowser-source` 已同步 0.2.46 的 `README.md`、`package.json`、`main/main.js`、`release-notes.json`、`mcp-server.js`、`renderer/index.html`、`renderer/app.js`、`renderer/style.css`，远端 blob 与本地文件逐一比对无不匹配。
