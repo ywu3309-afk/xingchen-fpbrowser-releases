@@ -5,8 +5,8 @@
 ## 直接下载最新版本（v0.2.44）
 
 - 最新安装包：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.44/xingchen-fpbrowser-Setup-0.2.44-x64.exe>
-- 文件大小：223,500,591 字节
-- SHA-256：`82AA1D3E7CB34E0824F5E29936B75F1BA9B060D99911620F3717C64FE88D242D`
+- 文件大小：223,500,639 字节
+- SHA-256：`8D411C8273C8A91163F1C834A4B2813BED50EADC093D65E362BB13B572693C02`
 - 自动更新清单：<https://raw.githubusercontent.com/ywu3309-afk/xingchen-fpbrowser-releases/main/latest.json>
 - 所有版本：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases>
 
@@ -16,7 +16,7 @@
 
 - 软件启动 15 秒后检查 `latest.json`，之后每 6 小时检查一次；顶部更新按钮、设置页与帮助页均可手动打开更新入口。
 - 发现 `version` 高于当前版本后自动下载到 `<userData>\updates\<版本>\`，先校验文件大小与 SHA-256，校验通过后顶部更新入口出现「新版本已下载」与「重启安装」。
-- 点击「重启安装」会先关闭运行中的环境并退出；后台 PowerShell 脚本调用安装包 `/S /D=<当前安装目录>` 静默覆盖安装，完成后自动重新打开软件，日志写入 `<userData>\updates\install.log`。
+- 点击「重启安装」会先关闭运行中的环境并退出；后台 `apply-update.js` 辅助进程（应用内置 Node 运行模式，不依赖系统 PowerShell）调用安装包 `/S /D=<当前安装目录>` 静默覆盖安装，完成后自动重新打开软件，日志写入 `<userData>\updates\install.log`。
 - 更新清单使用固定 GitHub raw 地址；安装包地址只允许 HTTPS 且主机限定为 `github.com`、`objects.githubusercontent.com`、`raw.githubusercontent.com`、`release-assets.githubusercontent.com`。
 - 更新过程只读取版本清单和安装包，不读取、不上传账号、Cookie、API Key、代理或环境数据。
 
@@ -31,8 +31,8 @@
   "asset": {
     "name": "xingchen-fpbrowser-Setup-0.2.44-x64.exe",
     "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.44/xingchen-fpbrowser-Setup-0.2.44-x64.exe",
-    "size": 223500591,
-    "sha256": "82AA1D3E7CB34E0824F5E29936B75F1BA9B060D99911620F3717C64FE88D242D"
+    "size": 223500639,
+    "sha256": "8D411C8273C8A91163F1C834A4B2813BED50EADC093D65E362BB13B572693C02"
   }
 }
 ```
@@ -49,6 +49,7 @@
 - 新增顶部更新入口、下载完成后的顶部横幅、设置页与帮助页的「检查更新」。
 - 启动 15 秒后静默检查、每 6 小时复查；下载后校验大小与 SHA-256，在更新弹窗中查看版本说明并一键「重启安装」。
 - 自动重启保留 `--shell-data-dir` 与 `--remote-debugging-port` 参数；下载中断会清理 `.part` 临时文件。
+- 安装辅助进程改为应用内置 Node 运行模式，退出等待、静默覆盖安装与重启不依赖 Windows PowerShell。
 - 修复旧版本更新已禁用的问题，`app-update.yml` 与 `updater.js` 统一指向本发布仓库。
 
 ## 历史版本
