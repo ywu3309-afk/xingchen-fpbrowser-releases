@@ -2,31 +2,34 @@
 
 本目录是公开发布仓库的本地暂存清单，用于分发安装包和自动更新清单。只放安装包、更新清单和版本说明，不放账号、Cookie、API Key、代理或用户数据。
 
-> 状态：**v0.2.45 已发布**。GitHub Release 标记为 Latest，安装包已上传并校验；远端 `latest.json` 已更新为 0.2.45。
+> 状态：**v0.2.46 已发布**。GitHub Release 标记为 Latest，安装包已上传并校验；远端 `latest.json` 已更新为 0.2.46。
 
-## 最新版本（v0.2.45）
+## 最新版本（v0.2.46）
 
-- 发布页：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/tag/v0.2.45>
-- 本地安装包：`dist\星辰指纹浏览器-Setup-0.2.45-x64.exe`；上传 Release 时使用发布约定名称 `xingchen-fpbrowser-Setup-0.2.45-x64.exe`
-- 文件大小：232,343,111 字节
-- SHA-256：`6F45894EE196DB7F1D343584B3E697A18D0C949088DB2A4FF07F13399DCC80AF`
-- 直接下载：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.45/xingchen-fpbrowser-Setup-0.2.45-x64.exe>
+- 发布页：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/tag/v0.2.46>
+- 本地安装包：`dist\星辰指纹浏览器-Setup-0.2.46-x64.exe`；上传 Release 时使用发布约定名称 `xingchen-fpbrowser-Setup-0.2.46-x64.exe`
+- 文件大小：232,351,766 字节
+- SHA-256：`59A8CF4C59CC8CFFC0828EDC9D977A0CCCABE5801B3BB27D25C9D7F2E40D90C6`
+- 直接下载：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.46/xingchen-fpbrowser-Setup-0.2.46-x64.exe>
 - 自动更新清单：<https://raw.githubusercontent.com/ywu3309-afk/xingchen-fpbrowser-releases/main/latest.json>
 - 所有版本：<https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases>
 
 安装包为 Windows x64 安装/覆盖升级程序。静默安装参数：`/S`。
 
-## v0.2.45 更新内容
+## v0.2.46 更新内容
 
-### WorkBuddy 本机网关
-- 「WorkBuddy 本机网关」成为首个服务商预设：Base URL `http://127.0.0.1:8787/v1`，模型 `deepseek-v4.1-flash`。
-- 配置区提示从 WorkBuddy 网关「设置 → API Key」复制密钥；测试连接返回 123 个模型并标出当前模型是否在列表中；拉取模型填入候选下拉。
-- 本机默认 userData 已保存网关配置与系统加密密钥（92 字符密文，`apiKeyEnc=true`），重启安装版后 `hasApiKey=true`、`keyEncrypted=true`、页面「已就绪」，无需重新粘贴 Key；密钥绑定当前 Windows 用户，不随安装包分发。
-- 网关名核对为 `deepseek-v4.1-flash`；上游无可用账号或列表外模型时直接显示错误，不再静默失败。
+### AI 浏览器工具（MCP）
+- 应用内置零依赖 MCP stdio 服务 `mcp-server.js`，外部 AI 客户端可通过标准 MCP 工具调用本机指纹浏览器。
+- 11 个工具：`fpb_list_profiles`、`fpb_browser_status`、`fpb_start_browser`、`fpb_stop_browser`、`fpb_list_pages`、`fpb_navigate`、`fpb_get_page`、`fpb_click`、`fpb_type`、`fpb_evaluate_script`、`fpb_screenshot`。
+- 支持指定 `profile_id`，也支持自动记住最近使用的环境；启动与导航工具可在环境未运行时自动拉起内核。
+- 点击使用内核级鼠标事件，输入使用 `Input.insertText` 支持中文与 Emoji，截图以 PNG 图片块直接返回给多模态模型。
+- 「AI 接入」页新增「AI 浏览器工具（MCP）」面板：自动生成当前安装路径、端口与 API Key 对应的 `mcpServers` JSON，提供一键复制与 11 个工具清单。
+- 启动命令：`command` 为安装目录的 `星辰指纹浏览器.exe`，`args` 为 `resources\app.asar\mcp-server.js`，`env.ELECTRON_RUN_AS_NODE=1`，同时传入 `FPB_API_URL`；设置了 Local API Key 时附带 `FPB_API_KEY`。无需另装 Node 或 Python。
+- 隐私边界：MCP 只在本机 stdio 与本机回环 Local API 间通信，不监听网络端口；环境列表不返回备注、账号、代理账号密码或 Cookie。
 
 ### 保留能力
-- 0.2.44 的 AI 流式对话、停止生成、代码块复制、最近 20 条历史、环境摘要开关、Local API `/api/v1/ai/*` 与整包自动更新。
-- 其他预设：DeepSeek、OpenAI、通义千问（兼容模式）、Kimi（Moonshot）、硅基流动、Ollama（本机）、自定义（OpenAI 兼容）。
+- 0.2.45 的 WorkBuddy 本机网关预设、AI 流式对话、停止生成、代码块复制、最近 20 条本机历史与环境摘要开关。
+- Local API `/api/v1/ai/*`、RPA、扩展、代理、环境管理、离线本地授权与整包自动更新。
 
 ## 自动更新机制
 
@@ -36,34 +39,34 @@
 - 更新清单使用固定 GitHub raw 地址；安装包地址只允许 HTTPS 且主机限定为 `github.com`、`objects.githubusercontent.com`、`raw.githubusercontent.com`、`release-assets.githubusercontent.com`。
 - 更新过程只读取版本清单和安装包，不读取、不上传账号、Cookie、API Key、代理或环境数据。
 
-## 自动更新清单格式（0.2.45）
+## 自动更新清单格式（0.2.46）
 
 ```json
 {
-  "version": "0.2.45",
+  "version": "0.2.46",
   "date": "2026-12-22",
-  "publishedAt": "2026-12-22T07:54:22Z",
+  "publishedAt": "2026-12-22T08:33:36Z",
   "notes": ["版本更新内容"],
   "asset": {
-    "name": "xingchen-fpbrowser-Setup-0.2.45-x64.exe",
-    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.45/xingchen-fpbrowser-Setup-0.2.45-x64.exe",
-    "size": 232343111,
-    "sha256": "6F45894EE196DB7F1D343584B3E697A18D0C949088DB2A4FF07F13399DCC80AF"
+    "name": "xingchen-fpbrowser-Setup-0.2.46-x64.exe",
+    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.46/xingchen-fpbrowser-Setup-0.2.46-x64.exe",
+    "size": 232351766,
+    "sha256": "59A8CF4C59CC8CFFC0828EDC9D977A0CCCABE5801B3BB27D25C9D7F2E40D90C6"
   }
 }
 ```
 
 ## 历史版本
 
-- v0.2.44：AI 接入 + 自动更新完整版（远端已发布）。
+- v0.2.45：AI 接入 + WorkBuddy 本机网关 + 自动更新。
+- v0.2.44：AI 接入 + 自动更新完整版。
 - v0.2.43：自动更新入口与整包更新链路验证版。
 - v0.2.42：品牌与离线本地授权版。
 
 ## 发布校验（2026-12-22）
 
-- GitHub Release：`v0.2.45`，Release ID `492438297`，标题「星辰指纹浏览器 v0.2.45（本地授权版）」，状态已发布并标记 Latest。
-- Release Asset：`xingchen-fpbrowser-Setup-0.2.45-x64.exe`，Asset ID `920317882`，`size=232343111`，`state=uploaded`，`digest=sha256:6f45894ee196db7f1d343584b3e697a18d0c949088db2a4ff07f13399dcc80af`。
-- 远端 `latest.json`：GitHub Contents API 提交 `5d25d101705b5d6d63016e8fcd2713b909912055`，文件 blob SHA `3b2f7dcf9a5cbe5b2b38e42f55f25508e114f113`；解析确认 `version=0.2.45`、6 条说明、资产大小与 SHA-256 与本地一致。
-- 从构建机直连 `raw.githubusercontent.com` 仍被重置，因此清单通过 `api.github.com` 提交并回读确认；GitHub Release 下载地址使用 `github.com`，IPv4 访问返回 200。
+- GitHub Release：`v0.2.46`，Release ID `492477967`，标题「星辰指纹浏览器 v0.2.46（本地授权版）」，状态已发布并标记 Latest。
+- Release Asset：`xingchen-fpbrowser-Setup-0.2.46-x64.exe`，Asset ID `920460357`，`size=232351766`，`state=uploaded`，`digest=sha256:59a8cf4c59cc8cffc0828edc9d977a0cccabe5801b3bb27d25c9d7f2e40d90c6`。
 - Release 资产下载探针：经 `github.com` 302 到 `release-assets.githubusercontent.com` 后返回 HTTP 206，读取前 16 字节为 `4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00`（PE/MZ 头）。
-- 源码同步：私有仓库 `xingchen-fpbrowser-source` 已同步 0.2.45 的 `README.md`、`package.json`、`main/ai.js`、`release-notes.json`、`renderer/index.html`、`renderer/app.js`，远端 blob 与本地文件逐一比对无不匹配。
+- 远端 `latest.json`：通过 GitHub Contents API 提交并回读确认 `version=0.2.46`、5 条说明、资产大小与 SHA-256 与本地一致。
+- 源码同步：私有仓库 `xingchen-fpbrowser-source` 已同步 0.2.46 的 `README.md`、`package.json`、`main/main.js`、`release-notes.json`、`mcp-server.js`、`renderer/index.html`、`renderer/app.js`、`renderer/style.css`，远端 blob 与本地文件逐一比对无不匹配。

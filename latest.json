@@ -1,19 +1,19 @@
 {
-  "version": "0.2.45",
+  "version": "0.2.46",
   "date": "2026-12-22",
-  "publishedAt": "2026-12-22T07:54:22Z",
+  "publishedAt": "2026-12-22T08:33:36Z",
   "notes": [
-    "AI 接入默认指向本机 WorkBuddy 网关：服务商预设改为「WorkBuddy 本机网关」，Base URL 默认 http://127.0.0.1:8787/v1，模型默认 deepseek-v4.1-flash",
-    "首次打开 AI 接入页即可直接配置本机网关；服务商下拉保留 DeepSeek、OpenAI、通义千问、Kimi、硅基流动、Ollama 与自定义 OpenAI 兼容接口，可随时切换",
-    "本机网关预设会提示从 WorkBuddy 网关「设置 → API Key」复制密钥；支持一键拉取网关模型列表并用于对话模型选择",
-    "已在本机默认数据目录保存并系统加密 WorkBuddy 网关 Key，安装版打开「AI 接入」即显示本机网关与已就绪状态，无需重新粘贴密钥",
-    "修复网关模型名核对：实际可用模型为 deepseek-v4.1-flash；列表外或当前无可用账号的模型会直接显示上游错误，不再静默失败",
-    "保留 0.2.44 的 AI 流式对话、停止生成、代码块复制、本机历史、环境摘要开关、Local API /api/v1/ai/* 与自动更新能力"
+    "新增「AI 浏览器工具（MCP）」：客户端内置零依赖的 MCP stdio 服务，WorkBuddy、Claude Desktop、Cursor 等支持 MCP 的 AI 客户端可以直接列出并操作星辰指纹浏览器里的本机环境",
+    "内置 11 个浏览器工具：列出环境、查看运行状态、启动环境、关闭环境、列出标签页、打开网址、读取网页正文、点击元素、输入文本、执行页面脚本、截图；截图以 PNG 图片内容直接返回，多模态模型可以看图操作",
+    "支持按 profile_id 指定环境或自动复用最近使用的环境；启动、导航、点击、输入均为真实内核操作，环境数据与登录状态沿用对应指纹环境",
+    "AI 接入页新增「AI 浏览器工具（MCP）」区域，展示可直接粘贴到客户端的 mcpServers 配置和一键复制按钮，内置工具清单；启动命令复用客户端自带的 Node 运行模式，不需要另外安装 Node 或 Python",
+    "MCP 服务通过本机 Local API 与内核通信，自动跟随当前接口端口，并支持 FPB_API_KEY（或 --api-key）读取设置里的 Local API Key；只向 AI 返回环境名称、编号、分组、标签与运行状态，不暴露备注、账号、代理账号密码或 Cookie",
+    "保留 0.2.45 的 AI 流式对话、WorkBuddy 本机网关、AI 本机历史、环境摘要开关、Local API /api/v1/ai/*、RPA、自动更新与原有指纹能力"
   ],
   "asset": {
-    "name": "xingchen-fpbrowser-Setup-0.2.45-x64.exe",
-    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.45/xingchen-fpbrowser-Setup-0.2.45-x64.exe",
-    "size": 232343111,
-    "sha256": "6F45894EE196DB7F1D343584B3E697A18D0C949088DB2A4FF07F13399DCC80AF"
+    "name": "xingchen-fpbrowser-Setup-0.2.46-x64.exe",
+    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.46/xingchen-fpbrowser-Setup-0.2.46-x64.exe",
+    "size": 232351766,
+    "sha256": "59A8CF4C59CC8CFFC0828EDC9D977A0CCCABE5801B3BB27D25C9D7F2E40D90C6"
   }
 }
