@@ -1,18 +1,18 @@
 {
-  "version": "0.2.47",
+  "version": "0.2.48",
   "date": "2026-12-22",
-  "publishedAt": "2026-12-22T09:20:55Z",
+  "publishedAt": "2026-12-22T09:46:40Z",
   "notes": [
-    "新增「增强工具」页面：缓存备份（手动备份、关闭自动备份并保留最近 6 份、恢复与删除）、Cookie Robot（多网址/停留范围/次数/滚动/无头任务队列与结果）、打开队列（顺序启动并记录调试端口与错误）、环境导入导出（本程序 JSON、AdsPower 风格 JSON/CSV，保留代理与起始网址）、本地团队成员管理（三档角色与成员分组）",
-    "AI 浏览器工具（MCP）扩展到 85 个：保留 11 个 fpb_* 内核原生工具，新增 40 个 AdsPower 兼容命名工具（环境/分组/标签/代理/成员/内核/状态诊断）与 34 个 RPA 工具（任务、执行记录、取消、日志、全局 thread 与记录删除）；14 个云端独占 RPA 流程/批次/分享工具固定返回结构化 LOCAL_API_UNSUPPORTED，不伪造成功",
-    "Local API 补齐成员 CRUD、角色组、回收站 v2 列表/恢复、RPA 全局 thread 读取保存与执行记录删除、动态代理离线零流量；成员与兼容状态保存在本机 userData/adspower-compat/state.json",
-    "AI 接入页新增「AI Agent 技能（本地 SKILL.md）」：内置 xingchen-browser 技能（连接配置、多环境流程、RPA、备份、Cookie Robot、导入导出与工具清单），可导出到 ~/.claude/skills 或复制提示词；MCP 徽标显示 85 个工具就绪",
-    "增强工具使用独立 preload 桥 window.fpb.ads，全部数据保存在本机；修复自动备份开关回读、队列状态与设置刷新；保留 0.2.46 的 AI 流式对话、WorkBuddy 本机网关、AI 历史、RPA、自动更新与全部原指纹能力"
+    "本地团队管理升级：团队页「添加本地成员」可直接填写姓名、邮箱、可选初始密码与角色（管理员 / 经理 / 员工），成员保存在本机团队存储，不需要邀请码或邮箱验证；成员列表、角色、授权可见分组和权限可编辑，owner 本地授权账号固定存在且不可修改或删除",
+    "本地成员分组与操作审计：支持新增、修改、删除非内置成员分组（内置分组与仍被成员使用的分组受保护），成员/分组/环境/分组/代理/扩展/RPA 与 Local API 写操作写入本地团队操作日志，团队页「操作日志」可查看",
+    "团队共享扩展库改为本机离线共享：扩展中心可将已安装扩展「共享到团队」→ 文件复制到 userData\\team-extensions 并登记元数据 → 其他环境或成员在同一客户端「团队共享库」查看、安装、删除；不经过远端账号或云存储",
+    "Local API v2 扩展：GET/POST /api/v2/team/logs 或 /api/v1/team/logs 查看本地操作日志；成员分组支持 POST /api/v2/user-group/create|update|delete；团队接口增加 team/logs，共享扩展逻辑统一走本机 TeamStore",
+    "保留 0.2.47 的增强工具、85 工具 MCP、环境导入导出、AI 接入与全部原有指纹/代理/RPA 能力；离线团队版不提供跨账号环境转移、云端 RPA 流程/批次/分享或云端计费"
   ],
   "asset": {
-    "name": "xingchen-fpbrowser-Setup-0.2.47-x64.exe",
-    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.47/xingchen-fpbrowser-Setup-0.2.47-x64.exe",
-    "size": 236686941,
-    "sha256": "E242F1C706CB8C6364A6C7983D88EE21583CC6D6D445FD1ADC6CAFD3E1DC8F96"
+    "name": "xingchen-fpbrowser-Setup-0.2.48-x64.exe",
+    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.48/xingchen-fpbrowser-Setup-0.2.48-x64.exe",
+    "size": 199366695,
+    "sha256": "3AB773F9AF5536340039FBEC72AF5BE3A27BF305B747557005C6DC62F6A0F5DE"
   }
 }
