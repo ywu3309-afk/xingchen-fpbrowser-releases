@@ -65,3 +65,5 @@
 - Release Asset：`xingchen-fpbrowser-Setup-0.2.45-x64.exe`，Asset ID `920317882`，`size=232343111`，`state=uploaded`，`digest=sha256:6f45894ee196db7f1d343584b3e697a18d0c949088db2a4ff07f13399dcc80af`。
 - 远端 `latest.json`：GitHub Contents API 提交 `5d25d101705b5d6d63016e8fcd2713b909912055`，文件 blob SHA `3b2f7dcf9a5cbe5b2b38e42f55f25508e114f113`；解析确认 `version=0.2.45`、6 条说明、资产大小与 SHA-256 与本地一致。
 - 从构建机直连 `raw.githubusercontent.com` 仍被重置，因此清单通过 `api.github.com` 提交并回读确认；GitHub Release 下载地址使用 `github.com`，IPv4 访问返回 200。
+- Release 资产下载探针：经 `github.com` 302 到 `release-assets.githubusercontent.com` 后返回 HTTP 206，读取前 16 字节为 `4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00`（PE/MZ 头）。
+- 源码同步：私有仓库 `xingchen-fpbrowser-source` 已同步 0.2.45 的 `README.md`、`package.json`、`main/ai.js`、`release-notes.json`、`renderer/index.html`、`renderer/app.js`，远端 blob 与本地文件逐一比对无不匹配。
