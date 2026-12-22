@@ -1,18 +1,26 @@
 {
-  "version": "0.2.43",
+  "version": "0.2.44",
   "date": "2026-12-22",
-  "publishedAt": "2026-12-22T06:31:00Z",
+  "publishedAt": "2026-12-22T06:40:00Z",
   "notes": [
+    "新增「AI 接入」页面：支持 DeepSeek、OpenAI、通义千问兼容模式、Kimi/Moonshot、硅基流动、Ollama 与自定义 OpenAI 兼容接口",
+    "AI 对话支持流式输出、停止生成、环境上下文开关与最近 20 条本机历史；回复支持代码块识别与一键复制",
+    "AI 配置保存在 userData\\ai-config.json，API Key 优先用系统 safeStorage 加密且界面与状态接口只返回掩码；对话历史保存在 userData\\ai-history.json",
+    "新增 Local API AI 路由：/api/v1/ai/status、config、test、models、chat、history 与 history/clear；主进程同步开放 AI 配置、测试、对话与中止能力",
+    "AI 页面支持供应商预设、模型列表拉取、连接测试与延迟显示；环境上下文只传运行状态、系统、代理类型与扩展状态，不传代理地址、账号、Cookie、备注或 URL",
     "新增自动更新入口：顶部更新按钮、设置页「检查更新」、帮助页「检查更新」与下载完成后的顶部横幅，打开后可查看当前版本、最新版本、下载进度和更新内容",
     "启动 15 秒后静默检查更新，之后每 6 小时检查一次；发现新版本自动下载到本机 userData\\updates，校验文件大小与 SHA-256 后提示「重启安装」",
     "点击「重启安装」会先关闭运行中的环境，退出后由本机安装脚本静默覆盖当前安装目录，安装完成后自动重新打开软件；日志保存在 updates\\install.log",
-    "更新来源改为 GitHub 发布仓库的 latest.json，下载地址只允许 HTTPS 与 GitHub 域名；更新过程不读取、不上传账号、Cookie、API Key、代理等本机数据",
+    "安装完成后自动重启会保留 --shell-data-dir 与 --remote-debugging-port 启动参数，使用独立数据目录或调试端口启动的实例升级后仍沿用原目录和端口",
+    "优化自动更新下载链路：网络中断、请求超时、HTTP 异常与安装包大小超出清单时统一中止响应与文件流，并清理未完成的 .part 临时文件",
+    "下载完成后先校验安装包大小与 SHA-256，校验通过才进入「重启安装」状态；校验失败会清理缓存并提示重新检查更新",
+    "更新来源统一为 GitHub 发布仓库的 latest.json，安装包只允许从 GitHub 域名通过 HTTPS 下载；更新过程不读取、不上传账号、Cookie、API Key、代理等本机数据",
     "发布页可直接从更新弹窗打开，查看历史版本与安装包"
   ],
   "asset": {
-    "name": "xingchen-fpbrowser-Setup-0.2.43-x64.exe",
-    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.43/xingchen-fpbrowser-Setup-0.2.43-x64.exe",
-    "size": 223500003,
-    "sha256": "64CED1761F24CC04D23AEDCFE91D014D1B57F5047F98AFB67A57896A0B2A5B83"
+    "name": "xingchen-fpbrowser-Setup-0.2.44-x64.exe",
+    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.44/xingchen-fpbrowser-Setup-0.2.44-x64.exe",
+    "size": 223500591,
+    "sha256": "82AA1D3E7CB34E0824F5E29936B75F1BA9B060D99911620F3717C64FE88D242D"
   }
 }
