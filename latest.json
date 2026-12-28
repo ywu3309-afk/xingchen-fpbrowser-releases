@@ -1,18 +1,20 @@
 {
-  "version": "0.2.48",
-  "date": "2026-12-22",
-  "publishedAt": "2026-12-22T09:46:40Z",
+  "version": "0.2.50",
+  "date": "2026-12-28",
+  "publishedAt": "2026-12-28T15:18:25Z",
   "notes": [
-    "本地团队管理升级：团队页「添加本地成员」可直接填写姓名、邮箱、可选初始密码与角色（管理员 / 经理 / 员工），成员保存在本机团队存储，不需要邀请码或邮箱验证；成员列表、角色、授权可见分组和权限可编辑，owner 本地授权账号固定存在且不可修改或删除",
-    "本地成员分组与操作审计：支持新增、修改、删除非内置成员分组（内置分组与仍被成员使用的分组受保护），成员/分组/环境/分组/代理/扩展/RPA 与 Local API 写操作写入本地团队操作日志，团队页「操作日志」可查看",
-    "团队共享扩展库改为本机离线共享：扩展中心可将已安装扩展「共享到团队」→ 文件复制到 userData\\team-extensions 并登记元数据 → 其他环境或成员在同一客户端「团队共享库」查看、安装、删除；不经过远端账号或云存储",
-    "Local API v2 扩展：GET/POST /api/v2/team/logs 或 /api/v1/team/logs 查看本地操作日志；成员分组支持 POST /api/v2/user-group/create|update|delete；团队接口增加 team/logs，共享扩展逻辑统一走本机 TeamStore",
-    "保留 0.2.47 的增强工具、85 工具 MCP、环境导入导出、AI 接入与全部原有指纹/代理/RPA 能力；离线团队版不提供跨账号环境转移、云端 RPA 流程/批次/分享或云端计费"
+    "AI 任务 Agent：AI 接入页新增「任务 Agent」面板，已配置的 OpenAI 兼容模型通过 10 个浏览器工具（状态/标签页/导航/读页/点击/输入/按键/等待/截图/页面脚本）操作所选环境；支持起始网址、步数上限、暂停/继续/取消、历史任务与 JSON/Markdown/CSV 导出，未完成任务重启后标记中断",
+    "站点策略与逐步审批：默认 ask/allow/block 可按完整域名或 *.domain 覆盖，最长规则优先；只读工具直接执行，点击/输入/跳转按站点策略，run_script 始终每次审批；允许/拒绝结果与原因回传模型并进入事件记录，审批有超时清理",
+    "任务密钥仅内存保存：secrets 通过 {{secret:名称}} 只在执行工具前替换，步骤参数保留占位符，工具结果、最终回复、错误与导出记录统一脱敏，任务记录文件不落密钥明文",
+    "MCP HTTP 传输：默认 127.0.0.1:50326（占用自动顺延），同时提供 Streamable HTTP（POST/DELETE /mcp，Mcp-Session-Id）与旧版 HTTP+SSE（GET /sse、POST /messages）；每个会话独立 mcp-server 子进程并支持 ?profile= 或 x-fpb-profile 指定环境，API Key 只通过环境变量传递，连接关闭/删除会话即回收子进程",
+    "AI 协议层与本地 API/MCP 同步：ai.js 支持 OpenAI tools/tool_choice 请求与 assistant tool_calls、role=tool 消息往返；Local API 新增 /api/v1/ai/agent/* 策略、启动、查询、审批、暂停/继续/取消、导出接口；MCP 由 85 个工具增至 93 个，新增 8 个 fpb_ai_agent_* 工具",
+    "包含 0.2.49 团队身份能力：本地成员使用邮箱与本地密码登录 / 返回所有者，主进程按权限点与授权分组隔离环境、RPA 与备份访问，成员同时打开环境上限，代理密码/SSH 私钥/Cookie 等敏感操作按权限受控，成员密码只保存域分离 SHA-256 哈希",
+    "保留 0.2.49 的本地成员登录、主进程权限/分组隔离、成员并发上限、敏感字段脱敏、本地团队/共享扩展、RPA 与 v1/v2 Local API"
   ],
   "asset": {
-    "name": "xingchen-fpbrowser-Setup-0.2.48-x64.exe",
-    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.48/xingchen-fpbrowser-Setup-0.2.48-x64.exe",
-    "size": 199366695,
-    "sha256": "3AB773F9AF5536340039FBEC72AF5BE3A27BF305B747557005C6DC62F6A0F5DE"
+    "name": "xingchen-fpbrowser-Setup-0.2.50-x64.exe",
+    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.50/xingchen-fpbrowser-Setup-0.2.50-x64.exe",
+    "size": 199388358,
+    "sha256": "259E6FDBC0CB94D5B9C5C7A7F9E1DE7A986329BAB34B7599BDB1884E94905B0D"
   }
 }
