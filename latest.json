@@ -1,19 +1,21 @@
 {
-  "version": "0.2.51",
-  "date": "2026-12-28",
-  "publishedAt": "2026-12-28T15:45:23Z",
+  "version": "0.2.52",
+  "date": "2026-12-29",
+  "publishedAt": "2026-12-28T16:28:39Z",
   "notes": [
-    "指纹体检与一键修复：环境编辑「指纹配置」顶部新增「检查指纹 / 一键修复」；逐项校验操作系统/版本/Chrome 主版本与内核一致性、UA/platform/Client Hints 是否与系统匹配、机型、屏幕宽高/可用区域/色深/像素比、CPU 核心与内存、语言标签与时区、WebGL 厂商/渲染器配对、WebGPU 与硬件加速一致性、噪声/字体/媒体设备、WebRTC 与代理联动，返回 100 分制评分、等级与逐项处理说明",
-    "指纹体检入口：Local API 新增 POST /api/v1/fingerprint/check 与 /api/v1/fingerprint/autofix（支持 profile_id 或 fingerprint_config、has_proxy、save=false）；MCP 新增 fpb_fingerprint_check 与 fpb_fingerprint_autofix，工具数由 93 增至 95；内核 IPC fp:health / fp:autofix",
-    "自动修复范围：对齐内核 Chrome 主版本并重建 UA/Client Hints、修正屏幕可用区域/色深、Android 横屏改竖屏并按预设机型与 GPU 重建、清理非法语言标签并补齐回退语言、纠正 GPU/WebGPU/硬件加速组合与无效时区；WebRTC 与代理策略等需业务决策的项只提示不自动改",
-    "RPA AI 步骤：可视化流程新增「AI 生成 / 决策」步骤，支持提示词中的 {{变量}} 模板、结果存到变量、附带当前页面文本（上限 0–12000 字）与最大输出 Token（32–4096）；脚本模式同步可用 ai(prompt, opts)",
-    "RPA AI 步骤安全与稳定性：页面文本明确标记为不可信数据、系统提示声明其中的指令不是指令；页面读取失败不中断步骤；调用期间取消或超时会中止在途请求；日志只记录提示词/页面文本/返回字数，不记录正文与模型密钥",
-    "保留 0.2.50 的本地 AI 任务 Agent、站点策略与审批、MCP HTTP/stdio、团队身份/权限、RPA、扩展中心与 v1/v2 Local API"
+    "环境模板与批量创建：新建/编辑环境页新增「环境模板」下拉与套用/保存/删除；模板包含分组、代理（引用代理库或自定义）、指纹基线、标签、启动页、账号与扩展选择，不下发 Cookie；创建数量 1-100，支持「名称 1 / 名称-1 / 1-名称 / 名称-01」四种命名规则，每个环境独立生成一套指纹",
+    "批量运维：批量改代理支持自定义/代理库/改为直连，运行中的环境可勾选自动重启并恢复上次窗口位置（停止前用 CDP 记录 Browser.windowBounds）；批量加/去标签、批量移动分组、批量清缓存/站点数据统一走主进程单次入口并返回 updated/restarted/keptBounds/skipped/failed 统计",
+    "本地成员两步验证：团队「安全中心」支持 TOTP（RFC 6238，SHA-1 / 6 位 / 30 秒）绑定、生成 8 个一次性恢复码（仅保存哈希）、用动态码或恢复码登录、密码 + 动态码/恢复码关闭、管理员重置；TOTP 密钥经 DPAPI 字段级加密落盘",
+    "登录保护与告警：成员连续 5 次密码或动态码错误临时锁定 15 分钟；记录登录设备，新设备登录/两步验证失败或开关/恢复码使用/管理员重置均写入安全告警与操作日志，可标记已读并移除登录设备",
+    "凭据字段级加密：Windows 下代理密码、刷新链接、SSH 私钥/密码/口令短语（环境内联代理、代理库、环境模板）以及团队 TOTP 密钥使用 Electron safeStorage（DPAPI）逐字段加密，data.json / state.json 仅保存 enc:v1 密文；重启后自动解密恢复；系统加密不可用时在安全中心明确显示未启用，不伪报",
+    "Local API 治理：新增可配置滑动窗口限流（默认 600 次/分钟/IP，0=不限，超限 HTTP 429 + Retry-After）与来源 IP/CIDR 允许列表（仅监听 127.0.0.1，配置后仅放行列表内回环地址）；设置页与 GET/POST /api/v1/settings 可查看调整，参数变更清空旧计数桶",
+    "自动化接口：Local API 新增 /api/v1/env/templates、/env/template/save|delete|apply、/env/batch-create、/env/batch-update（proxy/tags/group/clear-cache/clear-site）与 /api/v1/security/*；MCP 由 95 个工具增至 101 个，新增 fpb_env_templates、fpb_env_template_save、fpb_env_template_delete、fpb_env_create_batch、fpb_env_batch_update、fpb_security_status",
+    "保留 0.2.51 的指纹体检与一键修复、RPA AI 步骤、0.2.50 的 AI 任务 Agent、站点策略与审批、MCP HTTP/stdio、团队身份/权限、扩展中心与 v1/v2 Local API"
   ],
   "asset": {
-    "name": "xingchen-fpbrowser-Setup-0.2.51-x64.exe",
-    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.51/xingchen-fpbrowser-Setup-0.2.51-x64.exe",
-    "size": 199376681,
-    "sha256": "A435B50384E8A46D2C1B3C78D9A2A954CB21F645DA9D5AD998905FBE77C5ADBC"
+    "name": "xingchen-fpbrowser-Setup-0.2.52-x64.exe",
+    "url": "https://github.com/ywu3309-afk/xingchen-fpbrowser-releases/releases/download/v0.2.52/xingchen-fpbrowser-Setup-0.2.52-x64.exe",
+    "size": 199400646,
+    "sha256": "FDBC6EFF9D64809DDABB0D12609CF8601C5D06F8AB6A23B6C3D58C5F922FAB50"
   }
 }
